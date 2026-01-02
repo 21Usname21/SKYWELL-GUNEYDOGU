@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Skywell Yeni Ekran Şifre Üretici</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f172a;
+  font-family:Arial, sans-serif;
+  color:#e5e7eb;
+}
+.box{
+  width:340px;
+  background:#020617;
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,.8);
+}
+.logo img{
+  max-width:150px;
+  width:100%;
+  height:auto;
+  margin:0 auto 10px auto;
+  display:block;
+}
+h1{
+  font-size:18px;
+  margin:6px 0;
+}
+.ver{
+  font-size:12px;
+  opacity:.7;
+  margin-bottom:14px;
+}
+input{
+  width:160px;
+  padding:8px;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  text-align:center;
+  display:block;
+  margin:0 auto 10px auto;
+}
+button{
+  width:100%;
+  padding:10px;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+button:active{background:#1d4ed8}
+.out{
+  margin-top:14px;
+  font-size:13px;
+  word-break:break-all;
+}
+.label{
+  font-size:11px;
+  opacity:.6;
+  margin-top:8px;
+}
+.footer{
+  margin-top:16px;
+  font-size:10px;
+  opacity:.5;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <h1>SKYWELL / GÜNEYDOĞU </h1>
+  <div class="ver">Geliştirici Şifre Üretici</div>
+
+  <!-- VIN -->
+  <input type="number" id="vin" placeholder="VIN (son 3)">
+
+  <!-- Firmware -->
+  <input type="text" id="fw" placeholder="Firmware (son 3)">
+
+  <button onclick="uret()">Şifre Üret</button>
+
+  <div class="out">
+    <div class="label">Düz Kod</div>
+    <div id="plain">-</div>
+
+    <div class="label">Base64 Şifre</div>
+    <div id="b64">-</div>
+  </div>
+
+  <!-- DESIGNER -->
+  <div class="footer">
+    Designer: Memuber (Mehmet DEĞİRMENCİ)
+  </div>
+
+</div>
+
+<script>
+function uret(){
+  const vin = document.getElementById("vin").value.trim();
+  const fw  = document.getElementById("fw").value.trim();
+
+  if(vin.length !== 3 || fw.length !== 3){
+    alert("VIN ve Firmware sadece son 3 hane olmalı");
+    return;
+  }
+
+  const plain = vin + fw;
+  const b64 = btoa(plain).replace(/=/g,"");
+
+  document.getElementById("plain").innerText = plain;
+  document.getElementById("b64").innerText = b64;
+}
+</script>
+
+</body>
+</html>
